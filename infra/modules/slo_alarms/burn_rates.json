@@ -1,0 +1,8 @@
+{
+  "comment": "Multi-window, multi-burn-rate alerts (Google SRE Workbook, ch. 5). An alert fires when the error rate over BOTH windows exceeds burn_rate x (1 - SLO). Read by Terraform (this module) and by the Python simulator, so both use the same policy. CloudWatch limits one alarm's evaluation range to one day, so the 3-day / 6-hour ticket pair of the workbook is not used.",
+  "alerts": [
+    { "name": "fast-burn", "severity": "page", "long_minutes": 60, "short_minutes": 5, "burn_rate": 14.4 },
+    { "name": "medium-burn", "severity": "page", "long_minutes": 360, "short_minutes": 30, "burn_rate": 6 },
+    { "name": "slow-burn", "severity": "ticket", "long_minutes": 1440, "short_minutes": 120, "burn_rate": 3 }
+  ]
+}
